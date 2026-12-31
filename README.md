@@ -73,7 +73,7 @@ modal setup
 modal deploy modal_app.py
 ```
 
-The task names Hugging Face Spaces. Its free tier now asks for an account older than 30 days, so the page is hosted on Modal with the same rule: keys stay in the host's secrets, never in the repository.
+The task names Hugging Face Spaces. I tried Hugging Face, then Render, then Modal. The reasons, the limits of the final choice and the models tried are in [NOTES.md](NOTES.md).
 
 ## Design notes
 
