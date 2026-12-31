@@ -73,7 +73,7 @@ modal setup
 modal deploy modal_app.py
 ```
 
-The task names Hugging Face Spaces. I tried Hugging Face, then Render, then Modal. The reasons, the limits of the final choice and the models tried are in [NOTES.md](NOTES.md).
+The task names Hugging Face Spaces. Three hosts were compared: Hugging Face Spaces, Render and Modal. The comparison, the limits of the chosen host and the model evaluation are in [NOTES.md](NOTES.md).
 
 ## Design notes
 

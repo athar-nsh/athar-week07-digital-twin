@@ -1,4 +1,4 @@
-# Working notes - what was tried and why
+# Design decisions and evaluation
 
 31 December 2026.
 
@@ -6,7 +6,7 @@
 
 | # | Host | What happened | Decision |
 |---|---|---|---|
-| 1 | Hugging Face Spaces (named in the task) | A free account can host a Gradio Space only on ZeroGPU, and only if the account is older than 30 days. I had no earlier account. | Not possible before the deadline |
+| 1 | Hugging Face Spaces (named in the task) | The free tier hosts Gradio Spaces only on ZeroGPU and requires an account older than 30 days. | Not suitable for a new account |
 | 2 | Render | The dashboard, needed to register, timed out in two browsers and also over a mobile connection. Other sites opened normally. | Not reachable |
 | 3 | Modal | Registered with GitHub and a phone code. Deployed from one file, `modal_app.py`. | **Used** |
 
@@ -33,9 +33,9 @@
 
 `gpt-6-luna` was tried on a few questions only, to save the shared budget, so there is no score for it.
 
-## What I learned
+## Findings
 
 - Tests with a fake model prove the code. They do not prove the model's behaviour: all tests passed while the first prompt still skipped a tool.
 - The wording of the prompt and of the tool description changes which tool is called, so each change was measured.
-- Free hosting rules change. It is worth checking them before writing the deployment step.
+- Free hosting conditions change, so they should be checked at deployment time.
 - Keys stay in the host's secrets, so changing the host did not need any change in the agent code.
