@@ -4,6 +4,8 @@ ITI Athar, Week 7 task. An agent loop written by hand with no framework, used to
 
 **Live page:** https://nsh-26--noha-digital-twin.us-east.modal.run (the first visit can take about 15 seconds while the server starts)
 
+**Hugging Face page:** https://huggingface.co/spaces/neural-lab-26/digital-twin (a static Space that opens the same live chat)
+
 **The model never executes anything.** It returns a tool name and arguments as text. `run_tool()` checks the name, runs the Python function and sends the result back.
 
 ## Requirements

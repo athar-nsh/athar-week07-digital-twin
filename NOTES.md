@@ -21,7 +21,7 @@
 
 - Add a Pushover or ntfy key, so notifications reach the phone.
 - Keep the daily count in permanent storage.
-- Move to Hugging Face Spaces when an account is old enough.
+- Run the app itself on Hugging Face Spaces when the account allows it. For now a free [static Space](https://huggingface.co/spaces/neural-lab-26/digital-twin) presents the project and opens the Modal page. It contains no Python code and no key.
 
 ## Models
 
