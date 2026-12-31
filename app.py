@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+from datetime import date
 
 import gradio as gr
 
@@ -36,9 +37,23 @@ def clean_history(history: list[dict]) -> list[dict]:
     return turns[-config.MAX_HISTORY_MESSAGES :]
 
 
+_usage = {"day": None, "count": 0}
+
+
+def within_daily_limit() -> bool:
+    """Count today's messages. The count is kept in memory and restarts with the app."""
+    today = date.today()
+    if _usage["day"] != today:
+        _usage.update(day=today, count=0)
+    _usage["count"] += 1
+    return _usage["count"] <= config.MAX_MESSAGES_PER_DAY
+
+
 def chat(message: str, history: list[dict]) -> str:
     if len(message) > config.MAX_MESSAGE_CHARS:
         return f"Please keep the message under {config.MAX_MESSAGE_CHARS} characters."
+    if not within_daily_limit():
+        return "The daily message limit has been reached. Please come back tomorrow."
     try:
         return run_agent(
             message,

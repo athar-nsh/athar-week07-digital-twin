@@ -2,6 +2,8 @@
 
 ITI Athar, Week 7 task. An agent loop written by hand with no framework, used to build a digital twin: a chat page that answers questions about my work from a short bio.
 
+**Live page:** https://nsh-26--noha-digital-twin.us-east.modal.run (the first visit can take about 15 seconds while the server starts)
+
 **The model never executes anything.** It returns a tool name and arguments as text. `run_tool()` checks the name, runs the Python function and sends the result back.
 
 ## Requirements
@@ -21,6 +23,7 @@ ITI Athar, Week 7 task. An agent loop written by hand with no framework, used to
 | Push notification by Pushover or ntfy.sh, printed if there is no key | `tools.py` -> `push()` |
 | Notebook refactored to modules | `agent_loop.ipynb` -> `config.py`, `tools.py`, `agent.py`, `app.py` |
 | **Part 4** Gradio `gr.ChatInterface` | `app.py` |
+| Public deployment, keys in the host's secrets | `modal_app.py` |
 | Page design (addition) | `theme.py`, `assets/` |
 
 ## The loop
@@ -62,13 +65,22 @@ A run with a real model is in `REAL_MODEL_CHECK.md`.
 
 ## Deploy
 
-The page needs a host that runs Python. On Render: build command `pip install -r requirements.txt`, start command `python app.py`, and these environment variables: `LLM_API_KEY`, `LLM_MODEL`, `LLM_REASONING_EFFORT`, `GRADIO_SERVER_NAME=0.0.0.0`, `GRADIO_SERVER_PORT=10000`. Keys are entered in the host's settings, never in the repository.
+The page runs on Modal. `modal_app.py` copies the code without `.env` and sends the keys separately as a Modal secret:
+
+```
+pip install modal
+modal setup
+modal deploy modal_app.py
+```
+
+The task names Hugging Face Spaces. Its free tier now asks for an account older than 30 days, so the page is hosted on Modal with the same rule: keys stay in the host's secrets, never in the repository.
 
 ## Design notes
 
 - The public twin is offered only its own two tools. A request for any other tool gets the unknown-tool error.
 - `calculate` also limits expression length, exponents and result size, so an input such as `9**9**9` cannot freeze the app.
 - Keys are read from `.env` locally and from the host's secrets online. `.env` is in `.gitignore`.
+- The app answers at most 100 messages a day (`MAX_MESSAGES_PER_DAY`), to protect the API budget. The count restarts with the server.
 - Visitors are told that unanswered questions and the contact details they leave are sent to the owner.
 
 ## License

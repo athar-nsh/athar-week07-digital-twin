@@ -36,3 +36,11 @@ def test_visitor_does_not_see_internal_errors(monkeypatch):
 def test_page_says_it_is_an_ai():
     html = app.identity_html()
     assert "AI assistant" in html and "not a real person" in html
+
+
+def test_daily_limit(monkeypatch):
+    monkeypatch.setattr(config, "MAX_MESSAGES_PER_DAY", 2)
+    monkeypatch.setitem(app._usage, "day", None)
+    monkeypatch.setattr(app, "run_agent", lambda *a, **k: "ok")
+    assert [app.chat("Hi", []) for _ in range(2)] == ["ok", "ok"]
+    assert "daily message limit" in app.chat("Hi", [])

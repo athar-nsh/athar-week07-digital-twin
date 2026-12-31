@@ -35,6 +35,7 @@ NTFY_TOPIC = os.getenv("NTFY_TOPIC", "")
 MAX_ITERATIONS = 8          # model calls allowed for one user message
 MAX_MESSAGE_CHARS = 2000    # the public page refuses longer messages
 MAX_HISTORY_MESSAGES = 20   # older turns are not sent again
+MAX_MESSAGES_PER_DAY = int(os.getenv("MAX_MESSAGES_PER_DAY") or 100)  # protects the API budget
 
 OWNER_NAME = "Dr. Noha El-Shoafy"
 
